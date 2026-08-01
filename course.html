@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course - LearnHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="logo">
+                <i class="fas fa-graduation-cap"></i> LearnHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#courses">Courses</a></li>
+                <li><a href="login.html" class="btn-login">Login</a></li>
+            </ul>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Course Content -->
+    <main class="course-page">
+        <div class="course-container">
+            <!-- Video Player Section -->
+            <div class="video-section">
+                <div class="video-player" id="videoPlayer">
+                    <iframe 
+                        id="courseVideo"
+                        src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="video-info">
+                    <h1 id="courseTitle">Complete Web Development Course</h1>
+                    <div class="course-meta">
+                        <span><i class="fas fa-user"></i> <span id="instructor">John Doe</span></span>
+                        <span><i class="fas fa-clock"></i> <span id="duration">12 hours</span></span>
+                        <span><i class="fas fa-users"></i> <span id="students">1,234 students</span></span>
+                    </div>
+                    <div class="course-description">
+                        <h3>About this course</h3>
+                        <p id="courseDescription">Learn web development from scratch. This comprehensive course covers HTML, CSS, JavaScript, and more. Perfect for beginners who want to start their journey in web development.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar - Lesson List -->
+            <div class="lesson-sidebar">
+                <h3><i class="fas fa-list"></i> Course Content</h3>
+                <div class="lesson-list" id="lessonList">
+                    <!-- Lessons will be loaded by JavaScript -->
+                </div>
+                <div class="course-progress">
+                    <h4>Your Progress</h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 35%"></div>
+                    </div>
+                    <p><span id="progressPercent">35</span>% Complete</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-graduation-cap"></i> LearnHub</h3>
+                    <p>Empowering learners worldwide with quality education.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-phone"></i> +91 9050379755</p>
+                    <p><i class="fas fa-envelope"></i> contact@learnhub.com</p>
+                    <a href="https://wa.me/919050379755" class="whatsapp-btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LearnHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/player.js"></script>
+</body>
+</html>
