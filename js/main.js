@@ -62,15 +62,6 @@ const courses = [
         image: "https://via.placeholder.com/400x250/00BCD4/ffffff?text=Mobile+Dev",
         lessons: 48,
         duration: "14 hours"
-    },
-    {
-        id: 7,
-        title: "AI Course by Naveen Hooda",
-        description: "Master Video Editing, CapCut & AI Agent Program",
-        price: "₹1,999",
-        image: "https://via.placeholder.com/400x250/FF0000/ffffff?text=AI+Course+Naveen",
-        lessons: 50,
-        duration: "20 hours"
     }
 ];
 
