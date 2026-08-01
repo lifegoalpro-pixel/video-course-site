@@ -53,15 +53,6 @@ const courses = [
         image: "https://via.placeholder.com/400x250/00BCD4/ffffff?text=Mobile+Dev",
         lessons: 48,
         duration: "14 hours"
-    },
-    {
-        id: 6,
-        title: "Mobile App Development",
-        description: "Build iOS and Android apps",
-        price: "₹1,599",
-        image: "https://via.placeholder.com/400x250/00BCD4/ffffff?text=Mobile+Dev",
-        lessons: 48,
-        duration: "14 hours"
     }
 ];
 
@@ -121,4 +112,83 @@ document.addEventListener('DOMContentLoaded', () => {
     loadCourses();
     initMobileMenu();
     initSmoothScroll();
+    init3DEffects();
+    initFloatingShapes();
 });
+
+// 3D Mouse Tracking Effects
+function init3DEffects() {
+    const cards = document.querySelectorAll('.course-card');
+    const hero = document.querySelector('.hero');
+    const features = document.querySelectorAll('.feature');
+
+    // Course Cards 3D Tilt
+    cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = (y - centerY) / 10;
+            const rotateY = (centerX - x) / 10;
+
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(20px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+        });
+    });
+
+    // Hero Section 3D Parallax
+    if (hero) {
+        hero.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.clientX) / 50;
+            const y = (window.innerHeight / 2 - e.clientY) / 50;
+
+            const heroContent = hero.querySelector('.hero-content');
+            const heroImage = hero.querySelector('.hero-image');
+
+            if (heroContent) {
+                heroContent.style.transform = `translateX(${x}px) translateY(${y}px) translateZ(50px)`;
+            }
+            if (heroImage) {
+                heroImage.style.transform = `translateX(${-x}px) translateY(${-y}px) translateZ(30px) rotateY(${-x/5}deg)`;
+            }
+        });
+    }
+
+    // Features 3D Hover
+    features.forEach(feature => {
+        feature.addEventListener('mousemove', (e) => {
+            const rect = feature.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = (y - centerY) / 20;
+            const rotateY = (centerX - x) / 20;
+
+            feature.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+        });
+
+        feature.addEventListener('mouseleave', () => {
+            feature.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+        });
+    });
+}
+
+// Floating 3D Shapes
+function initFloatingShapes() {
+    const shapesContainer = document.createElement('div');
+    shapesContainer.className = 'floating-shapes';
+    
+    for (let i = 1; i <= 6; i++) {
+        const shape = document.createElement('div');
+        shape.className = `shape shape-${i}`;
+        shapesContainer.appendChild(shape);
+    }
+    
+    document.body.appendChild(shapesContainer);
+}
